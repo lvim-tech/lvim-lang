@@ -10,15 +10,22 @@ local registry = require("lvim-lang.registry")
 
 local M = {}
 
--- Ecosystem plugins lvim-lang bridges into; a missing one degrades specific features.
----@type table<string, string>
-local DEPS = {
-    ["lvim-lsp"] = "LSP registration + outline bridge",
-    ["lvim-tasks"] = "process running (build / dependency commands)",
-    ["lvim-ui"] = "pickers / panels",
-    ["lvim-utils"] = "config merge / theming / store",
-    ["lvim-dap"] = "debugging",
-    ["lvim-pkg"] = "toolchain / SDK installation",
+-- The plugins lvim-lang cannot work without (pack.lua `requires`).
+---@type string[][]
+local REQUIRED = {
+    { "lvim-utils", "config merge / theming / store" },
+    { "lvim-ui", "pickers / panels" },
+    { "lvim-lsp", "LSP registration + outline bridge" },
+}
+
+-- The plugins it bridges into when present; a missing one loses that feature.
+---@type string[][]
+local OPTIONAL = {
+    { "lvim-cmp", "completion client capabilities" },
+    { "lvim-dap", "debugging" },
+    { "lvim-pack", "loading lvim-tasks on demand" },
+    { "lvim-pkg", "toolchain / SDK installation" },
+    { "lvim-tasks", "process running (build / dependency commands)" },
 }
 
 --- Run the health check.
@@ -33,12 +40,25 @@ function M.check()
         health.warn("Disabled (config.enabled = false) — no provider activates")
     end
 
-    for name, purpose in pairs(DEPS) do
-        if pcall(require, name) then
-            health.ok(("%s available (%s)"):format(name, purpose))
+    local complete = true
+    for _, dep in ipairs(REQUIRED) do
+        if pcall(require, dep[1]) then
+            health.ok(("%s available (%s)"):format(dep[1], dep[2]))
         else
-            health.warn(("%s not found — %s unavailable"):format(name, purpose))
+            health.error(("%s not found — required: %s"):format(dep[1], dep[2]))
+            complete = false
         end
+    end
+    for _, dep in ipairs(OPTIONAL) do
+        if pcall(require, dep[1]) then
+            health.ok(("%s available (%s)"):format(dep[1], dep[2]))
+        else
+            health.warn(("%s not found — %s unavailable"):format(dep[1], dep[2]))
+        end
+    end
+    -- the provider checks below load modules that require the dependencies
+    if not complete then
+        return
     end
 
     local names = registry.names()

@@ -31,7 +31,24 @@ Scala, Zig, Unison, Erlang, Elixir, OCaml, Haskell and Clojure
 ==============================================================================
 2. SETUP                                                        *lvim-lang-setup*
 
->lua
+Requirements: Neovim >= 0.12, lvim-utils, lvim-ui, lvim-lsp. Optional:
+lvim-cmp (completion capabilities), lvim-dap (debugging), lvim-pack (loading
+lvim-tasks on demand), lvim-pkg (toolchain / tool installation), lvim-tasks
+(build / run / dependency commands).
+
+Native install (|vim.pack|), including what lvim-lsp itself requires: >lua
+    vim.pack.add({
+        "https://github.com/lvim-tech/lvim-utils",
+        "https://github.com/lvim-tech/lvim-ui",
+        "https://github.com/lvim-tech/lvim-fuzzy-nvim",
+        "https://github.com/lvim-tech/lvim-fuzzy-picker",
+        "https://github.com/lvim-tech/lvim-ls",
+        "https://github.com/lvim-tech/lvim-lsp",
+        "https://github.com/lvim-tech/lvim-lang",
+    })
+<
+lvim-pack reads `lua/lvim-lang/pack.lua` and installs the required plugins by itself;
+other plugin managers do not, so list them. >lua
     require("lvim-lang").setup({})
 <
 setup() merges your options into the live config in place (your values always

@@ -151,12 +151,33 @@ require("lvim-lang").setup({
 })
 ```
 
+## Requirements
+
+- Neovim >= 0.12
+- [lvim-utils](https://github.com/lvim-tech/lvim-utils), [lvim-ui](https://github.com/lvim-tech/lvim-ui),
+  [lvim-lsp](https://github.com/lvim-tech/lvim-lsp)
+- Optional: [lvim-cmp](https://github.com/lvim-tech/lvim-cmp) (completion capabilities),
+  [lvim-dap](https://github.com/lvim-tech/lvim-dap) (debugging),
+  [lvim-pack](https://github.com/lvim-tech/lvim-pack) (loading lvim-tasks on demand),
+  [lvim-pkg](https://github.com/lvim-tech/lvim-pkg) (toolchain / tool installation),
+  [lvim-tasks](https://github.com/lvim-tech/lvim-tasks) (build / run / dependency commands)
+
 ## Install
 
-Install with the ecosystem's own **lvim-installer**, or with Neovim's native `vim.pack`:
+Install with the ecosystem's own **lvim-installer**, or with Neovim's native `vim.pack`.
+lvim-pack reads `lua/lvim-lang/pack.lua` and installs the required plugins by itself; other plugin managers do not, so list them.
+The list includes what lvim-lsp itself requires (lvim-fuzzy needs `sh native/build.sh`).
 
 ```lua
-vim.pack.add({ "https://github.com/lvim-tech/lvim-lang" })
+vim.pack.add({
+    "https://github.com/lvim-tech/lvim-utils",
+    "https://github.com/lvim-tech/lvim-ui",
+    "https://github.com/lvim-tech/lvim-fuzzy-nvim",
+    "https://github.com/lvim-tech/lvim-fuzzy-picker",
+    "https://github.com/lvim-tech/lvim-ls",
+    "https://github.com/lvim-tech/lvim-lsp",
+    "https://github.com/lvim-tech/lvim-lang",
+})
 require("lvim-lang").setup({})
 ```
 
