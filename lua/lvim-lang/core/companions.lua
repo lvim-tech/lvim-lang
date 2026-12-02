@@ -123,10 +123,7 @@ end
 function M.setup(disabled)
     disabled = disabled or {}
     install_shims()
-    local ok, lsp = pcall(require, "lvim-lsp")
-    if not ok or type(lsp.register_language) ~= "function" then
-        return
-    end
+    local lsp = require("lvim-lsp")
     for key, entry in pairs(config.companions or {}) do
         if entry.enabled ~= false and not disabled[key] then
             -- One lvim-ls languages entry: filetype-keyed, carrying the companion's own mason install

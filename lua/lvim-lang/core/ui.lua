@@ -12,10 +12,7 @@ local M = {}
 ---@param cb fun(item: table|nil, index: integer|nil)
 ---@return nil
 function M.pick(opts, cb)
-    local ok, ui = pcall(require, "lvim-ui")
-    if not ok then
-        return
-    end
+    local ui = require("lvim-ui")
     ui.select({
         title = opts.title,
         items = opts.items,

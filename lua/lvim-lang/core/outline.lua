@@ -19,10 +19,7 @@ local M = {}
 ---@param spec LvimLangOutlineSpec
 ---@return nil
 function M.register(spec)
-    local ok, lsp = pcall(require, "lvim-lsp")
-    if not ok or type(lsp.outline_register_source) ~= "function" then
-        return -- no lvim-lsp, or one without the outline source seam: nothing to bridge into
-    end
+    local lsp = require("lvim-lsp")
     for _, ft in ipairs(spec.filetypes or {}) do
         lsp.outline_register_source(ft, spec.source)
     end

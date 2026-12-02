@@ -24,8 +24,8 @@ local TITLE = { title = "lvim-lang" }
 
 local M = {}
 
--- On-disk persistence of the per-root device choice, via the shared lvim-lang store (guarded —
--- degrades to session-only when lvim-utils.store is unavailable).
+-- On-disk persistence of the per-root device choice, via the shared lvim-lang store (degrades
+-- to session-only when the store cannot be opened).
 local db = require("lvim-lang.core.store").get()
 
 --- The resolved flutter binary for a root.

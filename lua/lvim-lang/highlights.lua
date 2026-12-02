@@ -15,18 +15,7 @@ local M = {}
 --- calls it once now and again on each palette/colorscheme change.
 ---@return table<string, table>  group name → nvim_set_hl opts
 local function build()
-    local ok, colors = pcall(require, "lvim-utils.colors")
-    if not ok then
-        return {
-            LvimLangDecoration = { link = "Comment", default = true },
-            LvimLangLogNormal = { link = "NormalFloat", default = true },
-            LvimLangLogError = { link = "DiagnosticError", default = true },
-            LvimLangLogInfo = { link = "Comment", default = true },
-            LvimLangCoverageCovered = { link = "DiagnosticOk", default = true },
-            LvimLangCoverageUncovered = { link = "DiagnosticError", default = true },
-        }
-    end
-    local c = colors
+    local c = require("lvim-utils.colors")
     local bg = c.bg_dark or c.bg
     return {
         -- inline widget/close-tag annotations — a muted accent, no background

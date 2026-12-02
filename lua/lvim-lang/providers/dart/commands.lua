@@ -76,11 +76,7 @@ local function lsp(args)
         vim.notify("lvim-lang: usage — :LvimLang lsp restart", vim.log.levels.INFO, TITLE)
         return
     end
-    local ok, lvim_lsp = pcall(require, "lvim-lsp")
-    if not ok then
-        vim.notify("lvim-lang: lvim-lsp not available", vim.log.levels.WARN, TITLE)
-        return
-    end
+    local lvim_lsp = require("lvim-lsp")
     lvim_lsp.disable_lsp_server_globally("dart")
     lvim_lsp.enable_lsp_server_globally("dart")
     vim.notify("lvim-lang: dartls restarted", vim.log.levels.INFO, TITLE)

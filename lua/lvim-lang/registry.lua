@@ -131,15 +131,13 @@ function M.register(spec, defaults)
     -- the replaced server does not keep running beside the new one. NB the clean way to swap a BUILT-IN is
     -- config.disable — then it never registers and this branch is skipped (a fresh add, no config bleed).
     if providers[spec.name] then
-        local ok_lsp, lsp = pcall(require, "lvim-lsp")
-        if ok_lsp and type(lsp.unregister_language) == "function" then
-            for _, key in ipairs(require("lvim-lang.core.catalog").chosen_servers(spec.name)) do
-                lsp.unregister_language(key)
-            end
-            -- A formatter-only provider registered under its own name (no server catalog) — drop
-            -- that synthetic entry the same way; a no-op when the name is no registered key.
-            lsp.unregister_language(spec.name)
+        local lsp = require("lvim-lsp")
+        for _, key in ipairs(require("lvim-lang.core.catalog").chosen_servers(spec.name)) do
+            lsp.unregister_language(key)
         end
+        -- A formatter-only provider registered under its own name (no server catalog) — drop
+        -- that synthetic entry the same way; a no-op when the name is no registered key.
+        lsp.unregister_language(spec.name)
     end
     providers[spec.name] = spec
     for _, ft in ipairs(spec.filetypes or {}) do

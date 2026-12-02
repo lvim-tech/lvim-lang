@@ -35,10 +35,7 @@ end
 ---@return nil
 function M.register_catalog(name)
     local chosen = catalog.chosen_servers(name)
-    local ok, lsp = pcall(require, "lvim-lsp")
-    if not ok or type(lsp.register_language) ~= "function" then
-        return
-    end
+    local lsp = require("lvim-lsp")
     local union = catalog.union_entry(name)
     -- A provider with NO LSP catalog at all (formatter-only, e.g. org: cbfmt and no server) still
     -- registers ONE entry — under its own name, with an empty `lsp` list — so lvim-ls offers the
