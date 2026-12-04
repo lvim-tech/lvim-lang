@@ -156,7 +156,7 @@ Core:
     :LvimLang status        Enabled state and registered providers.
     :LvimLang providers     List registered providers.
     :LvimLang toolchain     Resolve the active provider's toolchain.
-    :LvimLang log [toggle|clear] [bottom|top|float|right|left]
+    :LvimLang log [toggle|clear] `[bottom|top|float|right|left]`
                             The shared DEV-LOG panel (see |lvim-lang-dev-log|).
 
 Dart / Flutter:
@@ -172,9 +172,9 @@ Dart / Flutter:
     :LvimLang super | reanalyze  dartls: go to super / reanalyze.
     :LvimLang lsp restart        Restart dartls.
     :LvimLang labels             Toggle closing-label decorations.
-    :LvimLang pub <get|upgrade|add|remove|outdated>  Dependency commands.
+    :LvimLang pub `<get|upgrade|add|remove|outdated>`  Dependency commands.
     :LvimLang clean | test | doctor  flutter clean / test / doctor -v.
-    :LvimLang build <target>     flutter build <apk|linux|web|…>.
+    :LvimLang build <target>     flutter build `<apk|linux|web|…>`.
     :LvimLang fvm                Switch the FVM-pinned Flutter SDK.
     :LvimLang install            Install the Flutter SDK via lvim-pkg.
 
@@ -186,7 +186,7 @@ Go:
     :LvimLang test-file          go test the current buffer's package.
     :LvimLang coverage [clear]   go test -coverprofile + a gutter overlay.
     :LvimLang vet | generate     go vet ./... / go generate ./...
-    :LvimLang mod <tidy|download|verify|graph|why>   go mod commands.
+    :LvimLang mod `<tidy|download|verify|graph|why>`   go mod commands.
     :LvimLang get <module | -u ./...>  go get (add / upgrade a dependency).
     :LvimLang tags <add|remove> [json|…]  Struct tags at the cursor (gomodifytags).
     :LvimLang gotests            Table-driven test for the function at the cursor.
@@ -202,7 +202,7 @@ Rust:
     :LvimLang clippy | fmt       cargo clippy --all-targets / cargo fmt.
     :LvimLang expand [item]      cargo expand macros into a scratch buffer.
     :LvimLang add | remove | update   cargo add / remove / update a dependency.
-    :LvimLang deps <update|tree|fetch>  cargo dependency commands.
+    :LvimLang deps `<update|tree|fetch>`  cargo dependency commands.
     :LvimLang debug              Start / continue a CodeLLDB session.
     :LvimLang debug-test         Debug the test under the cursor.
     :LvimLang config             Pick the active run configuration.
