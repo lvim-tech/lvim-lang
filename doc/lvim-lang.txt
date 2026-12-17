@@ -31,7 +31,7 @@ Scala, Zig, Unison, Erlang, Elixir, OCaml, Haskell and Clojure
 ==============================================================================
 2. SETUP                                                        *lvim-lang-setup*
 
-Requirements: Neovim >= 0.12, lvim-utils, lvim-ui, lvim-lsp. Optional:
+Requirements: Neovim >= 0.13, lvim-utils, lvim-ui, lvim-lsp. Optional:
 lvim-cmp (completion capabilities), lvim-dap (debugging), lvim-pack (loading
 lvim-tasks on demand), lvim-pkg (toolchain / tool installation), lvim-tasks
 (build / run / dependency commands).

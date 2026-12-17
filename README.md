@@ -153,7 +153,7 @@ require("lvim-lang").setup({
 
 ## Requirements
 
-- Neovim >= 0.12
+- Neovim >= 0.13
 - [lvim-utils](https://github.com/lvim-tech/lvim-utils), [lvim-ui](https://github.com/lvim-tech/lvim-ui),
   [lvim-lsp](https://github.com/lvim-tech/lvim-lsp)
 - Optional: [lvim-cmp](https://github.com/lvim-tech/lvim-cmp) (completion capabilities),
