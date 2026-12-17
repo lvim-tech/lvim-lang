@@ -28,6 +28,7 @@ local catalog = require("lvim-lang.core.catalog")
 local runner = require("lvim-lang.core.runner")
 local requirements = require("lvim-lang.core.requirements")
 local runcfg = require("lvim-lang.core.runcfg")
+local shims = require("lvim-lang.core.shims")
 
 ---@class LvimLangRuntimeData      -- a system runtime/compiler/SDK tool a provider needs (user-owned, not mason)
 ---@field bin       string          -- executable name (e.g. "node", "kotlinc")
@@ -401,19 +402,14 @@ end
 --- Record server ownership and install a package.preload shim per server key so lvim-ls'
 --- `require("lvim-lang.servers.<key>")` resolves to the generic server_module — UNLESS a real
 --- servers/<key>.lua exists on disk (a bespoke override), which always wins (preload is checked BEFORE
---- the searchers, so it WOULD shadow the file). The on-disk check uses nvim_get_runtime_file, not
---- package.searchpath: Neovim resolves rtp `lua/` modules through its own searcher, so package.path does
---- NOT list them — searchpath would miss every bespoke server file and the shim would wrongly shadow it.
---- Idempotent.
+--- the searchers, so it WOULD shadow the file); see core.shims for the on-disk check. Idempotent.
 ---@param data LvimLangSpecData
 ---@return nil
 function M.install_server_shims(data)
     local function preload(key)
         M.owners[key] = data.name
         local mod = DIR_PREFIX .. "." .. key
-        local rel = "lua/" .. mod:gsub("%.", "/") .. ".lua"
-        local on_disk = #vim.api.nvim_get_runtime_file(rel, false) > 0
-        if not on_disk and package.loaded[mod] == nil and package.preload[mod] == nil then
+        if not shims.on_disk(key) and package.loaded[mod] == nil and package.preload[mod] == nil then
             package.preload[mod] = function()
                 return require("lvim-lang.servers._declarative").build(key)
             end

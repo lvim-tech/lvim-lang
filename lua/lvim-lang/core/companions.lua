@@ -21,6 +21,7 @@
 ---@module "lvim-lang.core.companions"
 
 local config = require("lvim-lang.config")
+local shims = require("lvim-lang.core.shims")
 
 -- Companion server-config shims live under the SAME prefix as provider servers (servers/<key>.lua),
 -- so lvim-ls' register_language(key, entry, DIR_PREFIX) finds them; a real on-disk module wins.
@@ -99,15 +100,12 @@ function M.server_module(key)
 end
 
 --- Install a package.preload server-config shim per companion key (so require("lvim-lang.servers.<key>")
---- routes here). A real servers/<key>.lua on disk always wins (the on-disk check via nvim_get_runtime_file,
---- not package.searchpath — which cannot see Neovim rtp lua modules and would shadow a bespoke override).
+--- routes here). A real servers/<key>.lua on disk always wins (see core.shims).
 ---@return nil
 local function install_shims()
     for key in pairs(config.companions or {}) do
         local mod = DIR_PREFIX .. "." .. key
-        local rel = "lua/" .. mod:gsub("%.", "/") .. ".lua"
-        local on_disk = #vim.api.nvim_get_runtime_file(rel, false) > 0
-        if not on_disk and package.loaded[mod] == nil and package.preload[mod] == nil then
+        if not shims.on_disk(key) and package.loaded[mod] == nil and package.preload[mod] == nil then
             package.preload[mod] = function()
                 return M.server_module(key)
             end

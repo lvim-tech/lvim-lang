@@ -101,19 +101,17 @@ local function on_filetype(args)
     activate(provider, root, args.buf)
 end
 
---- (Re)arm the single FileType autocmd covering every registered filetype. Called on each
---- register() so a provider that loads AFTER setup() still gets activated (runtime-extend,
---- like cursor.register — never a full teardown of live state).
+--- Arm the single FileType autocmd, once. It takes every filetype and the callback looks the provider
+--- up in `ft_index`, so a provider that registers AFTER setup() is covered with nothing to re-create
+--- (re-creating it on every register() cost some 6 ms at startup).
 ---@return nil
-local function rearm()
-    augroup = vim.api.nvim_create_augroup("lvim_lang_registry", { clear = true })
-    local fts = vim.tbl_keys(ft_index)
-    if #fts == 0 then
+local function arm()
+    if augroup then
         return
     end
+    augroup = vim.api.nvim_create_augroup("lvim_lang_registry", { clear = true })
     vim.api.nvim_create_autocmd("FileType", {
         group = augroup,
-        pattern = fts,
         callback = on_filetype,
         desc = "lvim-lang: lazily activate the language provider for this buffer",
     })
@@ -172,7 +170,7 @@ function M.register(spec, defaults)
     if spec.outline then
         require("lvim-lang.core.outline").register(spec.outline)
     end
-    rearm()
+    arm()
     -- The autocmd only covers filetypes set from NOW on. A buffer whose filetype was decided BEFORE
     -- this provider registered — `nvim main.rs` with a load order that reaches the provider after the
     -- file is open, or a provider registered post-setup — would otherwise wait for an `:e`. Activation
